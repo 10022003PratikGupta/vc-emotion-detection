@@ -21,7 +21,7 @@ def main():
     try:
         # 1. Load Data check
         test_path = './data/features/test_bow.csv'
-        model_path = 'model.pkl'
+        model_path = 'models/model.pkl'
 
         if not os.path.exists(test_path):
             raise FileNotFoundError(f"Test data nahi mila: {test_path}")
@@ -67,8 +67,8 @@ def main():
             "classification_report": cr,
             "confusion_matrix": cm.tolist() # Numpy array ko list mein convert karna zaroori hai
         }
-
-        with open('metrics.json', 'w') as file:
+        data_path = 'reports/metrics.json'
+        with open(data_path, 'w') as file:
             json.dump(metrics_dict, file, indent=4)
         
         logging.info("Metrics successfully save ho gaye: metrics.json")

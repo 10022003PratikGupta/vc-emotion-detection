@@ -73,7 +73,7 @@ def main() -> None:
         clf.fit(x_train, y_train)
         
         # 5. Save Model
-        save_model(clf, 'model.pkl')
+        save_model(clf, 'models/model.pkl')
 
     except FileNotFoundError as e:
         logging.error(f"File Error: {e}")
